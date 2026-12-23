@@ -101,46 +101,4 @@
       }
     }
 
-    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("msg");
-      if (!selectedSlot) { msg.textContent = "請先點選一個尚有名額的上課時段。"; return; }
-      const sports = Array.from(document.querySelectorAll('input[name="sports"]:checked')).map(el => el.value);
-      const payload = {
-        classId: selectedSlot.id,
-        className: `${selectedSlot.date}（${selectedSlot.day}）${selectedSlot.time} ${selectedSlot.type}`,
-        name: document.getElementById("name").value.trim(),
-        contact: document.getElementById("contact").value.trim(),
-        bringMat: matCheckbox.checked,
-        amount: Number(amountText.textContent),
-        sports,
-        injury: document.getElementById("injury").value.trim(),
-        wishTime: document.getElementById("wishTime").value.trim(),
-        socksAgreed: document.getElementById("socksAgreed").checked
-      };
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = true;
-      msg.textContent = "送出中…";
-      try {
-        await fetch(GAS_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        msg.textContent = "已送出預約！請私訊小愉教練（LINE ID：iiiii951731）完成付款才算保留名額。";
-        e.target.reset();
-        updateAmount();
-        selectedSlot = null;
-        setTimeout(loadSlots, 1200);
-      } catch (err) {
-        msg.textContent = "送出失敗，請稍後再試。";
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    loadSlots();
-  </script>
-</body>
-</html>
+    document.getElementById("bookingForm").add
