@@ -50,9 +50,8 @@
       <h2>上課環境</h2>
       <p class="sub">空間舒適隱密，冷氣與瑜珈墊皆有準備（也可自備折 $20）</p>
       <div class="gallery">
-        <!-- 把圖片上傳到 GitHub 同資料夾，檔名改成 studio1.jpg、studio2.jpg 就會自動顯示 -->
-  <img src="unnamed.jpg" alt="上課環境照 1" onerror="this.style.display='none'" />
-<img src="unnamed (1).jpg" alt="上課環境照 2" onerror="this.style.display='none'" />
+        <img src="unnamed.jpg" alt="上課環境照 1" onerror="this.style.display='none'" />
+        <img src="unnamed (1).jpg" alt="上課環境照 2" onerror="this.style.display='none'" />
       </div>
     </div>
 
@@ -137,7 +136,6 @@
     }
     matCheckbox.addEventListener("change", updateAmount);
 
-    // 切換付款方式時，顯示或隱藏匯款帳號與後五碼欄位
     document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
       radio.addEventListener("change", () => {
         if (radio.value === "匯款" && radio.checked) {
@@ -183,7 +181,6 @@
       const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
       const last5 = document.getElementById("last5").value.trim();
 
-      // 把付款方式與後五碼直接記在 contact/狀態 欄位裡，不用動後端程式碼也能在試算表看到
       const payNote = payMethod === "匯款"
         ? (last5 ? `匯款｜後五碼：${last5}` : "匯款｜尚未填後五碼")
         : "當天付現";
