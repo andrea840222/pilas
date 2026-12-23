@@ -11,7 +11,12 @@
     .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
     h1 { margin: 0 0 6px; font-size: 24px; }
+    h2 { margin: 0 0 10px; font-size: 17px; }
     .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .info-list { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink); }
+    .info-list li { margin-bottom: 6px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #efe9e4; display: block; }
     .slot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; cursor: pointer; }
     .slot.active { border-color: var(--accent); background: #fbf5f5; }
     .slot.full { opacity: 0.55; cursor: not-allowed; }
@@ -20,30 +25,84 @@
     input[type="text"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; margin-top: 6px; font-size: 15px; background: #fff; }
     .checks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
     .checks label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 400; }
+    .bank-box { background: #fbf5f5; border: 1px dashed var(--accent); border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 14px; }
+    .bank-box p { margin: 2px 0; }
     .price-box { background: #f5efec; border-radius: 12px; padding: 12px 14px; margin-top: 16px; font-weight: 600; }
     button { width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
     .msg { margin-top: 12px; font-size: 14px; }
+    .hidden { display: none; }
+    @media (max-width: 480px) { .gallery { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- 標題與教練介紹 -->
     <div class="card">
       <h1>墊上皮拉提斯教練 - 小愉</h1>
-      <p class="sub">高雄左營區博愛三路 88 號（泌乳明師地下室）｜單堂 $320（自備瑜珈墊 -$20）</p>
+      <p class="sub">美國 Peak Pilates 系統認證｜古典墊上皮拉提斯小班教學</p>
+      <p style="font-size:14px; margin:12px 0 0;">
+        專注於核心控制、呼吸與身體排列的小班墊上課，每班 2 人成班、最多 4 人，讓每位學員都能得到細緻的動作調整。初學者與產後媽媽都歡迎一起來動一動！
+      </p>
     </div>
 
+    <!-- 上課環境照片 -->
+    <div class="card">
+      <h2>上課環境</h2>
+      <p class="sub">空間舒適隱密，冷氣與瑜珈墊皆有準備（也可自備折 $20）</p>
+      <div class="gallery">
+        <!-- 把圖片上傳到 GitHub 同資料夾，檔名改成 studio1.jpg、studio2.jpg 就會自動顯示 -->
+        <img src="studio1.jpg" alt="上課環境照 1" onerror="this.style.display='none'" />
+        <img src="studio2.jpg" alt="上課環境照 2" onerror="this.style.display='none'" />
+      </div>
+    </div>
+
+    <!-- 上課資訊與須知 -->
+    <div class="card">
+      <h2>上課資訊與須知</h2>
+      <ul class="info-list">
+        <li><strong>地點：</strong>高雄市左營區博愛三路 88 號（泌乳明師地下室）</li>
+        <li><strong>費用：</strong>單堂 $320／人（自備瑜珈墊折 $20，為 $300）</li>
+        <li><strong>人數：</strong>2 人成班，滿額 4 人</li>
+        <li><strong>裝備：</strong>請穿著舒適好伸展的運動服，並務必攜帶<strong>止滑襪</strong></li>
+        <li><strong>聯繫：</strong>LINE ID <code>iiiii951731</code>（課前確認與問題詢問）</li>
+      </ul>
+    </div>
+
+    <!-- 1. 選擇上課時段 -->
     <div class="card">
       <strong>1. 選擇上課時段</strong>
       <div id="slots"><p class="sub">載入課表中…</p></div>
     </div>
 
+    <!-- 2. 填寫預約資料 -->
     <form class="card" id="bookingForm">
       <strong>2. 填寫預約資料</strong>
       <label>怎麼稱呼你 *<input type="text" id="name" required placeholder="例：陳小美" /></label>
       <label>LINE ID 名稱或 IG 帳號 *<input type="text" id="contact" required placeholder="方便小愉聯繫確認" /></label>
+
       <div class="checks">
         <label><input type="checkbox" id="bringMat" /> 自備瑜珈墊（折 $20，應付 $300）</label>
       </div>
+
+      <label>付款方式 *</label>
+      <div class="checks">
+        <label><input type="radio" name="payMethod" value="匯款" checked /> 事先匯款</label>
+        <label><input type="radio" name="payMethod" value="當天付現" /> 當天付現</label>
+      </div>
+
+      <!-- 選擇匯款時顯示 -->
+      <div id="bankSection">
+        <div class="bank-box">
+          <p><strong>匯款帳號資訊</strong></p>
+          <p>銀行代碼：<strong>請填銀行代碼（例：822 中國信託）</strong></p>
+          <p>帳號：<strong>請填妳的匯款帳號</strong></p>
+          <p>戶名：<strong>請填戶名</strong></p>
+        </div>
+        <label>匯款帳號後五碼（選填，匯款後再填或私訊 LINE 告知也可）
+          <input type="text" id="last5" maxlength="5" placeholder="例：12345" />
+        </label>
+      </div>
+
       <label>平常做哪些運動（可複選）</label>
       <div class="checks">
         <label><input type="checkbox" name="sports" value="瑜珈" /> 瑜珈</label>
@@ -51,11 +110,14 @@
         <label><input type="checkbox" name="sports" value="有氧" /> 有氧</label>
         <label><input type="checkbox" name="sports" value="無固定運動" /> 無固定運動</label>
       </div>
+
       <label>身體有舊傷嗎？<input type="text" id="injury" placeholder="選填" /></label>
       <label>許願新時段<input type="text" id="wishTime" placeholder="選填" /></label>
+
       <div class="checks" style="margin-top:14px;">
-        <label><input type="checkbox" id="socksAgreed" required /> 我了解上課需穿止滑襪，且先付款才算預約完成</label>
+        <label><input type="checkbox" id="socksAgreed" required /> 我了解上課需穿止滑襪，並同意預約規則</label>
       </div>
+
       <div class="price-box">應付金額：$<span id="amountText">320</span> 元</div>
       <button type="submit" id="submitBtn">送出預約</button>
       <div class="msg" id="msg"></div>
@@ -68,11 +130,23 @@
     let selectedSlot = null;
     const matCheckbox = document.getElementById("bringMat");
     const amountText = document.getElementById("amountText");
+    const bankSection = document.getElementById("bankSection");
 
     function updateAmount() {
       amountText.textContent = matCheckbox.checked ? "300" : "320";
     }
     matCheckbox.addEventListener("change", updateAmount);
+
+    // 切換付款方式時，顯示或隱藏匯款帳號與後五碼欄位
+    document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        if (radio.value === "匯款" && radio.checked) {
+          bankSection.classList.remove("hidden");
+        } else {
+          bankSection.classList.add("hidden");
+        }
+      });
+    });
 
     async function loadSlots() {
       const box = document.getElementById("slots");
@@ -106,11 +180,19 @@
       const msg = document.getElementById("msg");
       if (!selectedSlot) { msg.textContent = "請先點選一個尚有名額的上課時段。"; return; }
       const sports = Array.from(document.querySelectorAll('input[name="sports"]:checked')).map(el => el.value);
+      const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+      const last5 = document.getElementById("last5").value.trim();
+
+      // 把付款方式與後五碼直接記在 contact/狀態 欄位裡，不用動後端程式碼也能在試算表看到
+      const payNote = payMethod === "匯款"
+        ? (last5 ? `匯款｜後五碼：${last5}` : "匯款｜尚未填後五碼")
+        : "當天付現";
+
       const payload = {
         classId: selectedSlot.id,
         className: `${selectedSlot.date}（${selectedSlot.day}）${selectedSlot.time} ${selectedSlot.type}`,
         name: document.getElementById("name").value.trim(),
-        contact: document.getElementById("contact").value.trim(),
+        contact: `${document.getElementById("contact").value.trim()}（${payNote}）`,
         bringMat: matCheckbox.checked,
         amount: Number(amountText.textContent),
         sports,
@@ -128,9 +210,12 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        msg.textContent = "已送出預約！請私訊小愉教練（LINE ID：iiiii951731）完成付款才算保留名額。";
+        msg.textContent = payMethod === "匯款"
+          ? "已送出預約！若尚未匯款，請完成轉帳後私訊小愉教練（LINE ID：iiiii951731）告知後五碼。"
+          : "已送出預約！已登記為「當天付現」，請記得攜帶止滑襪準時上課，有任何問題可私訊小愉教練（LINE ID：iiiii951731）。";
         e.target.reset();
         updateAmount();
+        bankSection.classList.remove("hidden");
         selectedSlot = null;
         setTimeout(loadSlots, 1200);
       } catch (err) {
