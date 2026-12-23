@@ -49,4 +49,98 @@
         <label><input type="checkbox" name="sports" value="瑜珈" /> 瑜珈</label>
         <label><input type="checkbox" name="sports" value="重訓" /> 重訓</label>
         <label><input type="checkbox" name="sports" value="有氧" /> 有氧</label>
-        <label><input type="checkbox" name="sports" value="無固定運動" /> 無固定運動
+        <label><input type="checkbox" name="sports" value="無固定運動" /> 無固定運動</label>
+      </div>
+      <label>身體有舊傷嗎？<input type="text" id="injury" placeholder="選填" /></label>
+      <label>許願新時段<input type="text" id="wishTime" placeholder="選填" /></label>
+      <div class="checks" style="margin-top:14px;">
+        <label><input type="checkbox" id="socksAgreed" required /> 我了解上課需穿止滑襪，且先付款才算預約完成</label>
+      </div>
+      <div class="price-box">應付金額：$<span id="amountText">320</span> 元</div>
+      <button type="submit" id="submitBtn">送出預約</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxThiKzubAaSoJwxcBuy3pFvWOS9aiRuuelu6ZHn8-CO0alPReB2cRjs00VwDjDA-r9/exec";
+
+    let selectedSlot = null;
+    const matCheckbox = document.getElementById("bringMat");
+    const amountText = document.getElementById("amountText");
+
+    function updateAmount() {
+      amountText.textContent = matCheckbox.checked ? "300" : "320";
+    }
+    matCheckbox.addEventListener("change", updateAmount);
+
+    async function loadSlots() {
+      const box = document.getElementById("slots");
+      try {
+        const res = await fetch(GAS_URL);
+        const json = await res.json();
+        const list = json.data || [];
+        if (!list.length) { box.innerHTML = '<p class="sub">目前尚無開放時段。</p>'; return; }
+        box.innerHTML = "";
+        list.forEach((s) => {
+          const div = document.createElement("div");
+          div.className = "slot" + (s.isFull ? " full" : "");
+          const namesText = (s.names && s.names.length) ? "已報：" + s.names.join("、") : "尚無人報名";
+          div.innerHTML = `<div><div><strong>${s.date}（${s.day}）${s.time}｜${s.type}</strong></div><div class="names">${namesText}</div></div><div>${s.isFull ? "已額滿" : "剩 " + s.remaining + " 位"}</div>`;
+          if (!s.isFull) {
+            div.addEventListener("click", () => {
+              document.querySelectorAll(".slot").forEach(el => el.classList.remove("active"));
+              div.classList.add("active");
+              selectedSlot = s;
+            });
+          }
+          box.appendChild(div);
+        });
+      } catch (err) {
+        box.innerHTML = '<p class="sub">課表讀取失敗，請確認 GAS_URL 權限為「所有人」。</p>';
+      }
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg");
+      if (!selectedSlot) { msg.textContent = "請先點選一個尚有名額的上課時段。"; return; }
+      const sports = Array.from(document.querySelectorAll('input[name="sports"]:checked')).map(el => el.value);
+      const payload = {
+        classId: selectedSlot.id,
+        className: `${selectedSlot.date}（${selectedSlot.day}）${selectedSlot.time} ${selectedSlot.type}`,
+        name: document.getElementById("name").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        bringMat: matCheckbox.checked,
+        amount: Number(amountText.textContent),
+        sports,
+        injury: document.getElementById("injury").value.trim(),
+        wishTime: document.getElementById("wishTime").value.trim(),
+        socksAgreed: document.getElementById("socksAgreed").checked
+      };
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      msg.textContent = "送出中…";
+      try {
+        await fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        msg.textContent = "已送出預約！請私訊小愉教練（LINE ID：iiiii951731）完成付款才算保留名額。";
+        e.target.reset();
+        updateAmount();
+        selectedSlot = null;
+        setTimeout(loadSlots, 1200);
+      } catch (err) {
+        msg.textContent = "送出失敗，請稍後再試。";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadSlots();
+  </script>
+</body>
+</html>
