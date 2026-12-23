@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墊上皮拉提斯教練 - 小愉｜線上預約</title>
+  <style>
+    :root { --bg: #f7f4f1; --card: #fffdfb; --ink: #3b3532; --muted: #786f6a; --accent: #b88b8d; --line: #e7dfd9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .slot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; cursor: pointer; }
+    .slot.active { border-color: var(--accent); background: #fbf5f5; }
+    .slot.full { opacity: 0.55; cursor: not-allowed; }
+    .names { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    label { display: block; font-size: 14px; margin-top: 12px; font-weight: 600; }
+    input[type="text"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; margin-top: 6px; font-size: 15px; background: #fff; }
+    .checks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .checks label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 400; }
+    .price-box { background: #f5efec; border-radius: 12px; padding: 12px 14px; margin-top: 16px; font-weight: 600; }
+    button { width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .msg { margin-top: 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>墊上皮拉提斯教練 - 小愉</h1>
+      <p class="sub">高雄左營區博愛三路 88 號（泌乳明師地下室）｜單堂 $320（自備瑜珈墊 -$20）</p>
+    </div>
+
+    <div class="card">
+      <strong>1. 選擇上課時段</strong>
+      <div id="slots"><p class="sub">載入課表中…</p></div>
+    </div>
+
+    <form class="card" id="bookingForm">
+      <strong>2. 填寫預約資料</strong>
+      <label>怎麼稱呼你 *<input type="text" id="name" required placeholder="例：陳小美" /></label>
+      <label>LINE ID 名稱或 IG 帳號 *<input type="text" id="contact" required placeholder="方便小愉聯繫確認" /></label>
+      <div class="checks">
+        <label><input type="checkbox" id="bringMat" /> 自備瑜珈墊（折 $20，應付 $300）</label>
+      </div>
+      <label>平常做哪些運動（可複選）</label>
+      <div class="checks">
+        <label><input type="checkbox" name="sports" value="瑜珈" /> 瑜珈</label>
+        <label><input type="checkbox" name="sports" value="重訓" /> 重訓</label>
+        <label><input type="checkbox" name="sports" value="有氧" /> 有氧</label>
+        <label><input type="checkbox" name="sports" value="無固定運動" /> 無固定運動
